@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arif General Store - Grocery Bill</title>
+<style>
+*{box-sizing:border-box}body{margin:0;padding:24px;background:#eef4ed;font-family:Arial,sans-serif;color:#203126}
+.receipt{max-width:720px;margin:20px auto;background:#fff;padding:28px;border:2px solid #2f6b45;border-radius:14px;box-shadow:0 8px 24px #0001}
+header{text-align:center;border-bottom:2px dashed #8ca995;padding-bottom:18px}
+.logo{font-size:38px}h1{margin:6px 0;color:#23623b;font-size:30px}header p{margin:5px;color:#617367}
+.stamp{display:inline-block;margin-top:10px;padding:6px 14px;border:2px solid #b18a35;color:#947020;font-weight:bold;transform:rotate(-3deg)}
+.meta{display:flex;justify-content:space-between;gap:12px;margin:20px 0;color:#526257;font-size:14px}
+table{width:100%;border-collapse:collapse;margin-top:10px}th{background:#286640;color:white;text-align:left}
+th,td{padding:12px 10px;border-bottom:1px solid #dce6de}td:nth-child(n+2),th:nth-child(n+2){text-align:right}
+.total{display:flex;justify-content:space-between;margin-top:18px;padding:16px;background:#e9f4eb;border-radius:8px;font-size:22px;font-weight:bold;color:#205d36}
+.note{text-align:center;color:#78857b;font-size:12px;margin-top:18px}
+.actions{display:flex;gap:10px;justify-content:center;margin-top:20px;flex-wrap:wrap}
+button{border:0;border-radius:7px;padding:12px 18px;background:#286640;color:#fff;font-weight:bold;cursor:pointer}
+button.secondary{background:#66756b}
+.social{text-align:center;margin-top:20px;font-size:14px}.social a{color:#286640;margin:0 8px}
+@media(max-width:520px){body{padding:8px}.receipt{padding:16px;margin:8px auto}h1{font-size:24px}.meta{font-size:12px}th,td{padding:9px 5px;font-size:13px}.total{font-size:19px}}
+@media print{body{background:white;padding:0}.receipt{box-shadow:none;border:0;margin:0;max-width:none}.actions,.social{display:none}}
+</style>
+</head>
+<body>
+<main class="receipt">
+<header>
+<div class="logo">🛒</div>
+<h1>ARIF GENERAL STORE</h1>
+<p>Grocery & Daily Needs</p>
+<div class="stamp">OFFICIAL CASH BILL</div>
+</header>
+<div class="meta"><span>Bill No: AGS-001</span><span id="date"></span></div>
+<p><strong>Customer:</strong> Walk-in Customer</p>
+<table>
+<thead><tr><th>Item</th><th>Qty</th><th>Rate (Rs.)</th><th>Amount (Rs.)</th></tr></thead>
+<tbody id="items">
+<tr><td>Chicken</td><td>2 kg</td><td>750</td><td>1,500</td></tr>
+<tr><td>Rice</td><td>5 kg</td><td>300</td><td>1,500</td></tr>
+<tr><td>Sugar</td><td>5 kg</td><td>170</td><td>850</td></tr>
+<tr><td>Aata</td><td>5 kg</td><td>130</td><td>650</td></tr>
+<tr><td>Oil</td><td>5 kg</td><td>550</td><td>2,750</td></tr>
+</tbody>
+</table>
+<div class="total"><span>GRAND TOTAL</span><span>Rs. 7,250</span></div>
+<p class="note">Thank you for shopping with Arif General Store!<br>Rates shown are sample rates for this school project.</p>
+<div class="actions"><button onclick="window.print()">Print / Save PDF</button><button class="secondary" onclick="location.reload()">Refresh Bill</button></div>
+<div class="social">Social: <a href="https://www.facebook.com/">Facebook</a> · <a href="https://www.instagram.com/">Instagram</a> · <a href="https://www.whatsapp.com/">WhatsApp</a></div>
+</main>
+<script>document.getElementById('date').textContent='Date: '+new Date().toLocaleDateString();</script>
+</body>
+</html>
